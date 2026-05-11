@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Booking {
+  id              String    @id @default(cuid())
+  date            String
+  hour            Int
+  drafter         String
+  drafterEmail    String
+  projectName     String
+  typeOfWork      String
+  stage           String
+  markupsLocation String
+  workingLocation String
+  userEmail       String
+  cancelToken     String    @unique @default(cuid())
+  canceledAt      DateTime?
+  adminNote       String?
+  batchId         String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model DrafterBlockout {
+  id        String   @id @default(cuid())
+  drafter   String
+  date      String   // YYYY-MM-DD
+  reason    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([drafter, date])
+}
